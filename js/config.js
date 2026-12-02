@@ -44,7 +44,8 @@ const FALLBACK_URLS = {
     //YPP VIEW for Web Data ✅
     BUSINESS: 'https://script.google.com/macros/s/AKfycbwVzRfzyNn2Q-bYUbZWNw3A5Q-gFxLRs3tzYwXn5B2zCOrsTdQ9YALg1JFh4pqT4OEI-g/exec',
     //YPP VIEW for Web Data ✅
-    COMPANY: 'https://script.google.com/macros/s/AKfycbwVzRfzyNn2Q-bYUbZWNw3A5Q-gFxLRs3tzYwXn5B2zCOrsTdQ9YALg1JFh4pqT4OEI-g/exec',
+    // COMPANY: 'https://script.google.com/macros/s/AKfycbwVzRfzyNn2Q-bYUbZWNw3A5Q-gFxLRs3tzYwXn5B2zCOrsTdQ9YALg1JFh4pqT4OEI-g/exec',->ESG 사회공헌 관련 변경 전 파일
+    COMPANY: 'https://script.google.com/macros/s/AKfycby57BmAgAqpfIoEX03lfJbIU0_WXS1vtBmaPiMPcNV95ZulTZvZDMWDTHTedaXCQLChlQ/exec',
     //YPP DATA ✅
     COMPANY_GALLERY: 'https://script.google.com/macros/s/AKfycbyoMc0WSMtDwJJc4yARLNDAUAaUgtSyyzetW2sSwmZq91PvWHPUTrPd60x1iwBCzDVx/exec',
     //YPP DATA ✅

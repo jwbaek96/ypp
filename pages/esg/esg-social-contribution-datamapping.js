@@ -176,8 +176,10 @@ class EsgSocialContributionDataManager {
             yearSpan.className = 'contribution-year';
             yearSpan.textContent = year;
             
-            // 영문 연도 찾기
-            const engYear = engData.find(item => item.year === year);
+            // 언어별 연도 표기가 달라도 같은 시트 행을 기준으로 연결
+            const engYear = engData.find(engItem =>
+                korItems.some(korItem => korItem._rowNumber === engItem._rowNumber)
+            );
             if (engYear) {
                 yearSpan.setAttribute('data-eng', engYear.year);
                 yearSpan.setAttribute('data-kor', year);
@@ -188,22 +190,24 @@ class EsgSocialContributionDataManager {
             // 설명 리스트 생성
             const ulElement = document.createElement('ul');
             
-            korItems.forEach((item, index) => {
+            korItems.forEach(item => {
                 // 줄바꿈(\n)으로 분리된 각 항목을 개별 li로 생성
                 const descriptions = item.description.split('\n').filter(desc => desc.trim() !== '');
+                const engItem = engData.find(engRecord =>
+                    item._rowNumber !== undefined
+                        ? engRecord._rowNumber === item._rowNumber
+                        : engRecord.year === year
+                );
+                const engDescriptions = engItem && engItem.description
+                    ? engItem.description.split('\n').filter(desc => desc.trim() !== '')
+                    : [];
                 
                 descriptions.forEach((description, descIndex) => {
                     const contentLi = document.createElement('li');
                     contentLi.setAttribute('data-kor', description.trim());
                     
-                    // 같은 인덱스의 영문 항목 찾기
-                    const engItem = engData.find(e => e.year === year);
-                    if (engItem && engItem.description) {
-                        // 영문 데이터도 줄바꿈으로 분리
-                        const engDescriptions = engItem.description.split('\n').filter(desc => desc.trim() !== '');
-                        if (engDescriptions[descIndex]) {
-                            contentLi.setAttribute('data-eng', engDescriptions[descIndex].trim());
-                        }
+                    if (engDescriptions[descIndex]) {
+                        contentLi.setAttribute('data-eng', engDescriptions[descIndex].trim());
                     }
                     
                     contentLi.textContent = description.trim();

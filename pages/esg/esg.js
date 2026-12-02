@@ -204,9 +204,6 @@ class ESGPageController {
     attachEvents() {
         // 스크롤 시 현재 보이는 섹션 감지 (옵션)
         this.setupScrollSpy();
-        
-        // 키보드 네비게이션 (옵션)
-        this.setupKeyboardNavigation();
     }
     
     // 스크롤 스파이 (현재 보이는 섹션 자동 감지)
@@ -214,7 +211,8 @@ class ESGPageController {
         let ticking = false;
         
         const updateActiveSection = () => {
-            const sections = document.querySelectorAll('.content-block[id]');
+            // .tab-section[id]로 모든 섹션 선택 (content-block이 없어도 감지)
+            const sections = document.querySelectorAll('.tab-section[id]');
             const scrollPosition = window.pageYOffset + window.innerHeight / 2;
             
             sections.forEach(section => {

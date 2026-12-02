@@ -53,28 +53,109 @@
 .esg-circle h4,.esg-circle p{ border-bottom: 1px solid #ffffff75; margin: 0; padding: 10px 0;}
 .circle-items ul{ list-style: none; padding: 0; margin: 10px 0 0;}
 .esg-circle h4{font-size: 1.2rem;padding: 10px 0;}
-/* 사회공헌 파트 디자인 */
-.social-contribution-container { background: #f7faff; border-radius: 18px; padding: 32px 24px 24px 24px; box-shadow: 0 2px 12px rgba(33,129,255,0.07); margin-top: 24px;}
-.social-contribution-container p {font-size: 1.1rem;color: #222;margin-bottom: 28px;text-align: center;}
-.contribution-history {margin: 0;padding: 0;list-style: none;}
-.contribution-history > li {margin-bottom: 22px;padding-bottom: 12px;border-bottom: 1px solid #e3eaf7;}
-.contribution-history > li:last-child {border-bottom: none;}
+/* 사회공헌 파트 디자인 - 2단 분할 레이아웃 */
+.social-contribution-container {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    margin-top: 0;
+}
+
+/* box-style-1 클래스 오버라이드 */
+.social-contribution-container.box-style-1 {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    margin-top: 0 !important;
+}
+
+.contribution-history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid #191f28;
+}
+
+.contribution-history > li {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    margin-bottom: 0;
+    border-bottom: 1px solid #e5e8eb;
+    border-top: none;
+    gap: 16px;
+}
+
+.contribution-history > li:last-child {
+    border-bottom: none;
+}
+
 .contribution-year {
     display: inline-block;
-    min-width: 70px;
-    font-weight: 600;
-    font-size: 1.05rem;
-    background: var(--c-blue);
-    color: #fff;
-    border-radius: 10px;
-    padding: 3px 16px;
-    margin-bottom: 8px;
-    margin-right: 12px;
-    vertical-align: middle;
-    letter-spacing: 1px;}
-.contribution-history ul {margin: 8px 0 0 0;padding-left: 0;list-style: none;}
-.contribution-history ul li {position: relative;padding-left: 18px;margin-bottom: 6px;color: #333;font-size: 1rem;}
-.contribution-history ul li:before { content: ''; display: inline-block; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; background: var(--c-blue); border-radius: 50%;}
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0052cc;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    letter-spacing: -0.5px;
+}
+
+.contribution-history ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contribution-history ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: #333d4b;
+    font-size: 1rem;
+    line-height: 1.65;
+    word-break: keep-all;
+}
+
+.contribution-history ul li:last-child {
+    margin-bottom: 0;
+}
+
+.contribution-history ul li:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    background: #0052cc;
+    border-radius: 50%;
+}
+
+/* 반응형 - 태블릿 이상 */
+@media (min-width: 768px) {
+    .contribution-history > li {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 32px 48px;
+        gap: 48px;
+    }
+
+    .contribution-year {
+        display: block;
+        min-width: 160px;
+        flex-shrink: 0;
+        padding-top: 4px;
+    }
+
+    .contribution-history ul {
+        flex: 1;
+    }
+}
 
         /* 윤리강령/윤리헌장 스타일 */
 .ethics-box {
@@ -380,4 +461,24 @@ label.report-popup-cancel {
     padding: 1rem 1.5rem;
 }@media (max-width: 768px) {
     .tab-download {flex: 0 0 auto;padding: 0.85rem 1rem;}
+}
+
+/* 로딩 스피너 스타일 */
+.social-contribution-loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.social-contribution-loading-spinner p {
+    font-size: 1.1rem;
+    color: #666;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }

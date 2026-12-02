@@ -14,6 +14,7 @@ async function getEsgAppsScriptUrl() {
         }
 
         // Company Apps Script URL 가져오기 (ESG 사회공헌 데이터도 같은 Apps Script에서 제공)
+        // window.YPPConfig.get()은 Promise를 반환합니다
         ESG_APPS_SCRIPT_URL = await window.YPPConfig.get('COMPANY');
         console.log('✅ ESG Apps Script URL 로드 완료:', ESG_APPS_SCRIPT_URL);
         return ESG_APPS_SCRIPT_URL;
@@ -188,18 +189,26 @@ class EsgSocialContributionDataManager {
             const ulElement = document.createElement('ul');
             
             korItems.forEach((item, index) => {
-                const contentLi = document.createElement('li');
-                contentLi.setAttribute('data-kor', item.description);
+                // 줄바꿈(\n)으로 분리된 각 항목을 개별 li로 생성
+                const descriptions = item.description.split('\n').filter(desc => desc.trim() !== '');
                 
-                // 같은 인덱스의 영문 항목 찾기
-                const engItem = engData.find(e => e.year === year && e.description !== '');
-                if (engItem && index === 0) {
-                    // 첫 번째 항목에만 영문 설명 연결
-                    contentLi.setAttribute('data-eng', engItem.description);
-                }
-                
-                contentLi.textContent = item.description;
-                ulElement.appendChild(contentLi);
+                descriptions.forEach((description, descIndex) => {
+                    const contentLi = document.createElement('li');
+                    contentLi.setAttribute('data-kor', description.trim());
+                    
+                    // 같은 인덱스의 영문 항목 찾기
+                    const engItem = engData.find(e => e.year === year);
+                    if (engItem && engItem.description) {
+                        // 영문 데이터도 줄바꿈으로 분리
+                        const engDescriptions = engItem.description.split('\n').filter(desc => desc.trim() !== '');
+                        if (engDescriptions[descIndex]) {
+                            contentLi.setAttribute('data-eng', engDescriptions[descIndex].trim());
+                        }
+                    }
+                    
+                    contentLi.textContent = description.trim();
+                    ulElement.appendChild(contentLi);
+                });
             });
             
             liElement.appendChild(ulElement);

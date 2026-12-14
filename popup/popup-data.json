@@ -3,7 +3,7 @@
     {
       "id": 1,
       "type": "academy",
-      "enabled": true,
+      "enabled": false,
       "title": {
         "kor": "YPP 아카데미 안내",
         "eng": "YPP Academy Announcement"
